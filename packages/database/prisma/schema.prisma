@@ -1,0 +1,390 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  FAN
+  ADMIN
+}
+
+enum CycleStatus {
+  LIVE
+  COMPLETED
+}
+
+enum InningsStatus {
+  PENDING
+  LIVE
+  COMPLETED
+}
+
+enum ExtraType {
+  WIDE
+  NO_BALL
+  BYE
+  LEG_BYE
+}
+
+enum WicketType {
+  BOWLED
+  CAUGHT
+  LBW
+  RUN_OUT
+  STUMPED
+}
+
+enum PredictionStatus {
+  PENDING
+  SCORED
+  VOID
+}
+
+enum ContentSource {
+  LLM
+  FALLBACK
+}
+
+enum PlayerRole {
+  BAT
+  BOWL
+  AR
+  WK
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(FAN)
+  avatarColor  String   @default("#a3e635")
+  wicketPush   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  predictions   Prediction[]
+  points        UserMatchPoints[]
+  chatMessages  ChatMessage[]
+  moderation    ModerationEvent[]
+  pushSubs      PushSubscription[]
+}
+
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Team {
+  id      String   @id @default(cuid())
+  code    String   @unique
+  name    String
+  color   String
+  players Player[]
+}
+
+model Player {
+  id           String     @id @default(cuid())
+  teamId       String
+  name         String
+  role         PlayerRole
+  battingOrder Int
+  batSkill     Int
+  bowlSkill    Int
+  team         Team       @relation(fields: [teamId], references: [id])
+
+  @@unique([teamId, battingOrder])
+  @@index([teamId])
+}
+
+/// Public match. The always-live match has the permanent id "demo".
+model Match {
+  id             String   @id
+  title          String
+  format         String   @default("T20")
+  simulatorPaused Boolean @default(false)
+  createdAt      DateTime @default(now())
+  cycles         MatchCycle[]
+}
+
+/// One simulated game. Internal id differs from the public match id so that
+/// predictions, scorecards and stats never collide across repeats.
+model MatchCycle {
+  id             String      @id @default(cuid())
+  matchId        String
+  cycleNumber    Int
+  status         CycleStatus @default(LIVE)
+  teamAId        String
+  teamBId        String
+  tossWinnerId   String?
+  tossDecision   String?
+  battingFirstId String
+  currentInnings Int         @default(1)
+  winnerTeamId   String?
+  resultText     String?
+  startedAt      DateTime    @default(now())
+  completedAt    DateTime?
+
+  match   Match     @relation(fields: [matchId], references: [id])
+  innings Innings[]
+  balls   Ball[]
+  predictions Prediction[]
+
+  @@unique([matchId, cycleNumber])
+  @@index([matchId, status])
+}
+
+model Innings {
+  id             String        @id @default(cuid())
+  cycleId        String
+  number         Int
+  battingTeamId  String
+  bowlingTeamId  String
+  status         InningsStatus @default(LIVE)
+  runs           Int           @default(0)
+  wickets        Int           @default(0)
+  legalBalls     Int           @default(0)
+  wides          Int           @default(0)
+  noBalls        Int           @default(0)
+  byes           Int           @default(0)
+  legByes        Int           @default(0)
+  target         Int?
+  /// Private engine state (striker, bowler, next batter...). Authoritative live state.
+  state          Json
+  startedAt      DateTime      @default(now())
+  completedAt    DateTime?
+
+  cycle        MatchCycle     @relation(fields: [cycleId], references: [id])
+  overs        Over[]
+  balls        Ball[]
+  batters      BatterStats[]
+  bowlers      BowlerStats[]
+  partnerships Partnership[]
+  summary      InningsSummary?
+
+  @@unique([cycleId, number])
+}
+
+model Over {
+  id         String   @id @default(cuid())
+  inningsId  String
+  number     Int
+  bowlerId   String
+  runs       Int      @default(0)
+  wickets    Int      @default(0)
+  legalBalls Int      @default(0)
+  deliveries Int      @default(0)
+  completed  Boolean  @default(false)
+  innings    Innings  @relation(fields: [inningsId], references: [id])
+
+  @@unique([inningsId, number])
+}
+
+model Ball {
+  id              String      @id @default(cuid())
+  seq             Int         @unique
+  matchId         String
+  cycleId         String
+  inningsId       String
+  inningsNumber   Int
+  overNumber      Int
+  deliveryNumber  Int
+  legalBallInOver Int
+  strikerId       String
+  nonStrikerId    String
+  bowlerId        String
+  batterRuns      Int
+  extras          Int
+  extraType       ExtraType?
+  totalRuns       Int
+  isLegal         Boolean
+  isWicket        Boolean
+  wicketType      WicketType?
+  dismissedId     String?
+  isFour          Boolean     @default(false)
+  isSix           Boolean     @default(false)
+  freeHit         Boolean     @default(false)
+  /// Shot direction in degrees (0 = straight, clockwise); generated by the simulator.
+  shotDirection   Int?
+  scoreRuns       Int
+  scoreWickets    Int
+  legalBallsAfter Int
+  createdAt       DateTime    @default(now())
+
+  cycle      MatchCycle    @relation(fields: [cycleId], references: [id])
+  innings    Innings       @relation(fields: [inningsId], references: [id])
+  commentary AICommentary?
+
+  @@unique([cycleId, inningsNumber, overNumber, deliveryNumber])
+  @@index([matchId, seq])
+  @@index([inningsId, overNumber])
+}
+
+model BatterStats {
+  id        String  @id @default(cuid())
+  inningsId String
+  playerId  String
+  position  Int
+  runs      Int     @default(0)
+  balls     Int     @default(0)
+  fours     Int     @default(0)
+  sixes     Int     @default(0)
+  isOut     Boolean @default(false)
+  dismissal String?
+  innings   Innings @relation(fields: [inningsId], references: [id])
+
+  @@unique([inningsId, playerId])
+}
+
+model BowlerStats {
+  id         String  @id @default(cuid())
+  inningsId  String
+  playerId   String
+  legalBalls Int     @default(0)
+  runs       Int     @default(0)
+  wickets    Int     @default(0)
+  wides      Int     @default(0)
+  noBalls    Int     @default(0)
+  maidens    Int     @default(0)
+  innings    Innings @relation(fields: [inningsId], references: [id])
+
+  @@unique([inningsId, playerId])
+}
+
+model Partnership {
+  id          String  @id @default(cuid())
+  inningsId   String
+  wicket      Int
+  batter1Id   String
+  batter2Id   String
+  runs        Int     @default(0)
+  balls       Int     @default(0)
+  batter1Runs Int     @default(0)
+  batter2Runs Int     @default(0)
+  active      Boolean @default(true)
+  innings     Innings @relation(fields: [inningsId], references: [id])
+
+  @@unique([inningsId, wicket])
+}
+
+model Prediction {
+  id            String           @id @default(cuid())
+  userId        String
+  matchId       String
+  cycleId       String
+  inningsNumber Int
+  overNumber    Int
+  bucket        String
+  status        PredictionStatus @default(PENDING)
+  createdAt     DateTime         @default(now())
+
+  user   User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cycle  MatchCycle        @relation(fields: [cycleId], references: [id])
+  result PredictionResult?
+
+  /// One prediction per user per innings per over per match cycle.
+  @@unique([userId, cycleId, inningsNumber, overNumber])
+  @@index([cycleId, inningsNumber, overNumber, status])
+  @@index([userId, createdAt])
+}
+
+model PredictionResult {
+  id           String     @id @default(cuid())
+  predictionId String     @unique
+  actualRuns   Int
+  actualBucket String
+  points       Int
+  outcome      String
+  scoredAt     DateTime   @default(now())
+  prediction   Prediction @relation(fields: [predictionId], references: [id], onDelete: Cascade)
+}
+
+model UserMatchPoints {
+  id           String   @id @default(cuid())
+  userId       String
+  matchId      String
+  totalPoints  Int      @default(0)
+  correct      Int      @default(0)
+  adjacent     Int      @default(0)
+  scored       Int      @default(0)
+  streak       Int      @default(0)
+  bestStreak   Int      @default(0)
+  rank         Int?
+  previousRank Int?
+  updatedAt    DateTime @updatedAt
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, matchId])
+  @@index([matchId, totalPoints(sort: Desc), correct(sort: Desc)])
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  matchId   String
+  userId    String
+  text      String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([matchId, createdAt(sort: Desc)])
+}
+
+model AICommentary {
+  id        String        @id @default(cuid())
+  ballId    String        @unique
+  seq       Int           @unique
+  text      String
+  source    ContentSource
+  provider  String?
+  model     String?
+  createdAt DateTime      @default(now())
+  ball      Ball          @relation(fields: [ballId], references: [id], onDelete: Cascade)
+}
+
+model InningsSummary {
+  id         String        @id @default(cuid())
+  inningsId  String        @unique
+  highlights Json
+  source     ContentSource
+  createdAt  DateTime      @default(now())
+  innings    Innings       @relation(fields: [inningsId], references: [id])
+}
+
+model ModerationEvent {
+  id         String   @id @default(cuid())
+  userId     String?
+  matchId    String
+  text       String
+  blocked    Boolean
+  categories String[]
+  source     String
+  createdAt  DateTime @default(now())
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+}
+
+/// Transactional outbox: written in the same transaction as the ball, published afterwards.
+model OutboxEvent {
+  id          BigInt    @id @default(autoincrement())
+  type        String
+  matchId     String
+  seq         Int?
+  payload     Json
+  createdAt   DateTime  @default(now())
+  publishedAt DateTime?
+
+  @@index([publishedAt, id])
+}

@@ -1,0 +1,722 @@
+{
+  "startedAt": "2026-12-23T04:28:01.210Z",
+  "api": "http://localhost:4001",
+  "peer": "http://localhost:4002",
+  "clients": 50,
+  "durationSec": 60,
+  "connectedAll": 50,
+  "deliveredBalls": 2910,
+  "ballsGeneratedDuringRun": 62,
+  "latencyMs": {
+    "p50": 46,
+    "p95": 144,
+    "p99": 168,
+    "max": 175,
+    "mean": 63
+  },
+  "connectMs": {
+    "p50": 2,
+    "p95": 6,
+    "max": 8
+  },
+  "missingEvents": 0,
+  "duplicateEventsReceived": 0,
+  "gaps": 0,
+  "outOfOrder": 0,
+  "serverSeqContiguous": true,
+  "reconnect": {
+    "clients": 10,
+    "events": [
+      {
+        "client": 0,
+        "lastSeqBefore": 174,
+        "offlineMs": 16815,
+        "replayedBalls": 15,
+        "gapAfter": 0
+      },
+      {
+        "client": 1,
+        "lastSeqBefore": 174,
+        "offlineMs": 16814,
+        "replayedBalls": 15,
+        "gapAfter": 0
+      },
+      {
+        "client": 2,
+        "lastSeqBefore": 174,
+        "offlineMs": 16815,
+        "replayedBalls": 15,
+        "gapAfter": 0
+      },
+      {
+        "client": 3,
+        "lastSeqBefore": 174,
+        "offlineMs": 16815,
+        "replayedBalls": 15,
+        "gapAfter": 0
+      },
+      {
+        "client": 5,
+        "lastSeqBefore": 174,
+        "offlineMs": 16815,
+        "replayedBalls": 15,
+        "gapAfter": 0
+      },
+      {
+        "client": 4,
+        "lastSeqBefore": 174,
+        "offlineMs": 16815,
+        "replayedBalls": 15,
+        "gapAfter": 0
+      },
+      {
+        "client": 7,
+        "lastSeqBefore": 174,
+        "offlineMs": 16816,
+        "replayedBalls": 15,
+        "gapAfter": 0
+      },
+      {
+        "client": 6,
+        "lastSeqBefore": 174,
+        "offlineMs": 16816,
+        "replayedBalls": 15,
+        "gapAfter": 0
+      },
+      {
+        "client": 9,
+        "lastSeqBefore": 174,
+        "offlineMs": 16816,
+        "replayedBalls": 15,
+        "gapAfter": 0
+      },
+      {
+        "client": 8,
+        "lastSeqBefore": 174,
+        "offlineMs": 16818,
+        "replayedBalls": 15,
+        "gapAfter": 0
+      }
+    ],
+    "allCaughtUp": true,
+    "totalReplayedBalls": 150
+  },
+  "lateJoinReplay": {
+    "clients": 10,
+    "sinceSeq": 154,
+    "perClient": [
+      {
+        "id": 1000,
+        "received": 62,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1001,
+        "received": 62,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1002,
+        "received": 62,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1003,
+        "received": 62,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1004,
+        "received": 62,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1005,
+        "received": 62,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1006,
+        "received": 62,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1007,
+        "received": 62,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1008,
+        "received": 62,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1009,
+        "received": 62,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      }
+    ],
+    "missing": 0,
+    "dupes": 0,
+    "gaps": 0
+  },
+  "byInstance": [
+    {
+      "instance": "primary",
+      "clients": 25,
+      "p50": 46,
+      "p95": 140,
+      "missing": 0
+    },
+    {
+      "instance": "peer",
+      "clients": 25,
+      "p50": 45,
+      "p95": 144,
+      "missing": 0
+    }
+  ],
+  "clockNote": "Latency = client receive time minus server commit timestamp. Exact when client and server share a host/clock.",
+  "serverReportedRealtime": {
+    "simulator": {
+      "status": "standby",
+      "paused": false,
+      "isLeaderHere": false,
+      "role": "all",
+      "intervalMs": 2500,
+      "lastTickAt": "2026-12-23T04:29:08.855Z",
+      "ticksThisProcess": 0,
+      "errors": 0,
+      "lastError": null,
+      "leaderLease": "redis (token-owned lease)"
+    },
+    "clients": {
+      "thisInstance": 35,
+      "cluster": 60,
+      "instances": {
+        "api-2": 25,
+        "api-1": 35
+      }
+    },
+    "match": {
+      "id": "demo",
+      "ballSeq": 216,
+      "cycles": 1,
+      "scoreboard": {
+        "matchId": "demo",
+        "cycleId": "cmxzmnfpk001b7d8hykkmuahj",
+        "cycleNumber": 1,
+        "status": "LIVE",
+        "statusText": "India need 46 runs from 31 balls",
+        "result": null,
+        "toss": "Australia won the toss and chose to bat",
+        "innings": 2,
+        "battingTeam": {
+          "id": "cmxzmj1iz00007dw6rig7cdhf",
+          "code": "IND",
+          "name": "India",
+          "color": "#2f7bff"
+        },
+        "bowlingTeam": {
+          "id": "cmxzmj1jg000n7dw6k0wgmkfx",
+          "code": "AUS",
+          "name": "Australia",
+          "color": "#f5c518"
+        },
+        "runs": 147,
+        "wickets": 4,
+        "legalBalls": 89,
+        "overs": "14.5",
+        "runRate": 9.910112359550562,
+        "target": 193,
+        "requiredRunRate": 8.903225806451612,
+        "runsRequired": 46,
+        "ballsRemaining": 31,
+        "striker": {
+          "id": "cmxzmj1j600067dw69kh6ubcr",
+          "name": "Kabir Sandhu",
+          "runs": 68,
+          "balls": 35,
+          "fours": 3,
+          "sixes": 7,
+          "strikeRate": 194.28571428571428,
+          "isOut": false,
+          "dismissal": null,
+          "position": 3,
+          "onStrike": true
+        },
+        "nonStriker": {
+          "id": "cmxzmj1j9000c7dw69nqwi4z8",
+          "name": "Arjun Nair",
+          "runs": 48,
+          "balls": 35,
+          "fours": 3,
+          "sixes": 3,
+          "strikeRate": 137.14285714285714,
+          "isOut": false,
+          "dismissal": null,
+          "position": 6,
+          "onStrike": false
+        },
+        "bowler": {
+          "id": "cmxzmj1jp00157dw6gnwangta",
+          "name": "Nathan Fraser",
+          "legalBalls": 23,
+          "overs": "3.5",
+          "runs": 22,
+          "wickets": 1,
+          "maidens": 0,
+          "wides": 0,
+          "noBalls": 0,
+          "economy": 5.739130434782608
+        },
+        "partnership": {
+          "wicket": 5,
+          "batter1": "Kabir Sandhu",
+          "batter2": "Arjun Nair",
+          "runs": 88,
+          "balls": 50,
+          "batter1Runs": 32,
+          "batter2Runs": 48,
+          "active": true
+        },
+        "currentOver": [
+          {
+            "seq": 212,
+            "innings": 2,
+            "over": 15,
+            "delivery": 1,
+            "legal": true,
+            "label": "•",
+            "kind": "dot",
+            "batterRuns": 0,
+            "extras": 0,
+            "totalRuns": 0,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Arjun Nair",
+            "bowler": "Nathan Fraser",
+            "dir": null
+          },
+          {
+            "seq": 213,
+            "innings": 2,
+            "over": 15,
+            "delivery": 2,
+            "legal": true,
+            "label": "•",
+            "kind": "dot",
+            "batterRuns": 0,
+            "extras": 0,
+            "totalRuns": 0,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Arjun Nair",
+            "bowler": "Nathan Fraser",
+            "dir": null
+          },
+          {
+            "seq": 214,
+            "innings": 2,
+            "over": 15,
+            "delivery": 3,
+            "legal": true,
+            "label": "•",
+            "kind": "dot",
+            "batterRuns": 0,
+            "extras": 0,
+            "totalRuns": 0,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Arjun Nair",
+            "bowler": "Nathan Fraser",
+            "dir": null
+          },
+          {
+            "seq": 215,
+            "innings": 2,
+            "over": 15,
+            "delivery": 4,
+            "legal": true,
+            "label": "•",
+            "kind": "dot",
+            "batterRuns": 0,
+            "extras": 0,
+            "totalRuns": 0,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Arjun Nair",
+            "bowler": "Nathan Fraser",
+            "dir": null
+          },
+          {
+            "seq": 216,
+            "innings": 2,
+            "over": 15,
+            "delivery": 5,
+            "legal": true,
+            "label": "1",
+            "kind": "single",
+            "batterRuns": 1,
+            "extras": 0,
+            "totalRuns": 1,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Arjun Nair",
+            "bowler": "Nathan Fraser",
+            "dir": 228
+          }
+        ],
+        "recent": [
+          {
+            "seq": 205,
+            "innings": 2,
+            "over": 13,
+            "delivery": 6,
+            "legal": true,
+            "label": "4",
+            "kind": "four",
+            "batterRuns": 4,
+            "extras": 0,
+            "totalRuns": 4,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Kabir Sandhu",
+            "bowler": "Lachlan Pryce",
+            "dir": 291
+          },
+          {
+            "seq": 206,
+            "innings": 2,
+            "over": 14,
+            "delivery": 1,
+            "legal": true,
+            "label": "1",
+            "kind": "single",
+            "batterRuns": 1,
+            "extras": 0,
+            "totalRuns": 1,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Arjun Nair",
+            "bowler": "Tom Gallagher",
+            "dir": 9
+          },
+          {
+            "seq": 207,
+            "innings": 2,
+            "over": 14,
+            "delivery": 2,
+            "legal": true,
+            "label": "1",
+            "kind": "single",
+            "batterRuns": 1,
+            "extras": 0,
+            "totalRuns": 1,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Kabir Sandhu",
+            "bowler": "Tom Gallagher",
+            "dir": 109
+          },
+          {
+            "seq": 208,
+            "innings": 2,
+            "over": 14,
+            "delivery": 3,
+            "legal": true,
+            "label": "4B",
+            "kind": "bye",
+            "batterRuns": 0,
+            "extras": 4,
+            "totalRuns": 4,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": "BYE",
+            "striker": "Arjun Nair",
+            "bowler": "Tom Gallagher",
+            "dir": null
+          },
+          {
+            "seq": 209,
+            "innings": 2,
+            "over": 14,
+            "delivery": 4,
+            "legal": true,
+            "label": "6",
+            "kind": "six",
+            "batterRuns": 6,
+            "extras": 0,
+            "totalRuns": 6,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Arjun Nair",
+            "bowler": "Tom Gallagher",
+            "dir": 305
+          },
+          {
+            "seq": 210,
+            "innings": 2,
+            "over": 14,
+            "delivery": 5,
+            "legal": true,
+            "label": "4",
+            "kind": "four",
+            "batterRuns": 4,
+            "extras": 0,
+            "totalRuns": 4,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Arjun Nair",
+            "bowler": "Tom Gallagher",
+            "dir": 199
+          },
+          {
+            "seq": 211,
+            "innings": 2,
+            "over": 14,
+            "delivery": 6,
+            "legal": true,
+            "label": "1",
+            "kind": "single",
+            "batterRuns": 1,
+            "extras": 0,
+            "totalRuns": 1,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Arjun Nair",
+            "bowler": "Tom Gallagher",
+            "dir": 264
+          },
+          {
+            "seq": 212,
+            "innings": 2,
+            "over": 15,
+            "delivery": 1,
+            "legal": true,
+            "label": "•",
+            "kind": "dot",
+            "batterRuns": 0,
+            "extras": 0,
+            "totalRuns": 0,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Arjun Nair",
+            "bowler": "Nathan Fraser",
+            "dir": null
+          },
+          {
+            "seq": 213,
+            "innings": 2,
+            "over": 15,
+            "delivery": 2,
+            "legal": true,
+            "label": "•",
+            "kind": "dot",
+            "batterRuns": 0,
+            "extras": 0,
+            "totalRuns": 0,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Arjun Nair",
+            "bowler": "Nathan Fraser",
+            "dir": null
+          },
+          {
+            "seq": 214,
+            "innings": 2,
+            "over": 15,
+            "delivery": 3,
+            "legal": true,
+            "label": "•",
+            "kind": "dot",
+            "batterRuns": 0,
+            "extras": 0,
+            "totalRuns": 0,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Arjun Nair",
+            "bowler": "Nathan Fraser",
+            "dir": null
+          },
+          {
+            "seq": 215,
+            "innings": 2,
+            "over": 15,
+            "delivery": 4,
+            "legal": true,
+            "label": "•",
+            "kind": "dot",
+            "batterRuns": 0,
+            "extras": 0,
+            "totalRuns": 0,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Arjun Nair",
+            "bowler": "Nathan Fraser",
+            "dir": null
+          },
+          {
+            "seq": 216,
+            "innings": 2,
+            "over": 15,
+            "delivery": 5,
+            "legal": true,
+            "label": "1",
+            "kind": "single",
+            "batterRuns": 1,
+            "extras": 0,
+            "totalRuns": 1,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Arjun Nair",
+            "bowler": "Nathan Fraser",
+            "dir": 228
+          }
+        ],
+        "firstInnings": {
+          "teamCode": "AUS",
+          "runs": 192,
+          "wickets": 3,
+          "overs": "20.0"
+        },
+        "upcomingOver": 16,
+        "freeHit": false,
+        "lastSeq": 216,
+        "teams": [
+          {
+            "id": "cmxzmj1iz00007dw6rig7cdhf",
+            "code": "IND",
+            "name": "India",
+            "color": "#2f7bff"
+          },
+          {
+            "id": "cmxzmj1jg000n7dw6k0wgmkfx",
+            "code": "AUS",
+            "name": "Australia",
+            "color": "#f5c518"
+          }
+        ]
+      }
+    },
+    "health": {
+      "status": "ok",
+      "instance": "api-1",
+      "uptimeSec": 89,
+      "node": "v22.24.0",
+      "hostLoad": 0.13,
+      "memoryMb": {
+        "rss": 123,
+        "heapUsed": 28
+      },
+      "db": {
+        "ok": true,
+        "latencyMs": 1
+      },
+      "redis": {
+        "ok": true,
+        "latencyMs": 0,
+        "pubsub": true
+      }
+    },
+    "ai": {
+      "provider": "gemini",
+      "model": "gemini-2.0-flash",
+      "configured": false,
+      "requests": 0,
+      "failures": 0,
+      "timeouts": 0,
+      "cacheHits": 0,
+      "promptChars": 0,
+      "completionChars": 0,
+      "lastError": null,
+      "lastSuccessAt": null,
+      "avgLatencyMs": 0,
+      "note": "No API key configured: deterministic fallbacks are active",
+      "commentaryQueue": 0,
+      "commentaryProcessed": 34,
+      "commentaryStored": 216
+    },
+    "moderation": {
+      "checked24h": 22,
+      "blocked24h": 4,
+      "byCategory": {
+        "profanity": 4,
+        "harassment": 4
+      },
+      "bySource": {
+        "LOCAL": 4
+      }
+    },
+    "realtime": {
+      "broadcastLatencyMs": {
+        "count": 500,
+        "p50": 39,
+        "p95": 148,
+        "max": 148
+      },
+      "connections": 40,
+      "messagesSent": 4345,
+      "ballsBroadcast": 70,
+      "replays": 15,
+      "replayedBalls": 600,
+      "droppedSlow": 0,
+      "rejected": 0,
+      "outboxPending": 0,
+      "outboxPublished": 20
+    },
+    "totals": {
+      "users": 15,
+      "balls": 216,
+      "predictions": 3,
+      "chatMessages": 18
+    }
+  },
+  "pass": true
+}

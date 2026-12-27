@@ -1,0 +1,196 @@
+{
+  "startedAt": "2026-12-23T04:24:43.980Z",
+  "api": "http://localhost:4000",
+  "peer": null,
+  "clients": 50,
+  "durationSec": 75,
+  "connectedAll": 50,
+  "deliveredBalls": 1566,
+  "ballsGeneratedDuringRun": 33,
+  "latencyMs": {
+    "p50": 26,
+    "p95": 34,
+    "p99": 36,
+    "max": 37,
+    "mean": 26
+  },
+  "connectMs": {
+    "p50": 2,
+    "p95": 5,
+    "max": 8
+  },
+  "missingEvents": 0,
+  "duplicateEventsReceived": 0,
+  "gaps": 0,
+  "outOfOrder": 0,
+  "serverSeqContiguous": true,
+  "reconnect": {
+    "clients": 10,
+    "events": [
+      {
+        "client": 0,
+        "lastSeqBefore": 54,
+        "offlineMs": 20289,
+        "replayedBalls": 8,
+        "gapAfter": 0
+      },
+      {
+        "client": 1,
+        "lastSeqBefore": 54,
+        "offlineMs": 20289,
+        "replayedBalls": 8,
+        "gapAfter": 0
+      },
+      {
+        "client": 2,
+        "lastSeqBefore": 54,
+        "offlineMs": 20289,
+        "replayedBalls": 8,
+        "gapAfter": 0
+      },
+      {
+        "client": 3,
+        "lastSeqBefore": 54,
+        "offlineMs": 20289,
+        "replayedBalls": 8,
+        "gapAfter": 0
+      },
+      {
+        "client": 4,
+        "lastSeqBefore": 54,
+        "offlineMs": 20289,
+        "replayedBalls": 8,
+        "gapAfter": 0
+      },
+      {
+        "client": 5,
+        "lastSeqBefore": 54,
+        "offlineMs": 20289,
+        "replayedBalls": 8,
+        "gapAfter": 0
+      },
+      {
+        "client": 6,
+        "lastSeqBefore": 54,
+        "offlineMs": 20289,
+        "replayedBalls": 8,
+        "gapAfter": 0
+      },
+      {
+        "client": 7,
+        "lastSeqBefore": 54,
+        "offlineMs": 20289,
+        "replayedBalls": 8,
+        "gapAfter": 0
+      },
+      {
+        "client": 8,
+        "lastSeqBefore": 54,
+        "offlineMs": 20291,
+        "replayedBalls": 8,
+        "gapAfter": 0
+      },
+      {
+        "client": 9,
+        "lastSeqBefore": 54,
+        "offlineMs": 20292,
+        "replayedBalls": 8,
+        "gapAfter": 0
+      }
+    ],
+    "allCaughtUp": true,
+    "totalReplayedBalls": 80
+  },
+  "lateJoinReplay": {
+    "clients": 10,
+    "sinceSeq": 43,
+    "perClient": [
+      {
+        "id": 1000,
+        "received": 33,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1001,
+        "received": 33,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1002,
+        "received": 33,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1003,
+        "received": 33,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1004,
+        "received": 33,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1005,
+        "received": 33,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1006,
+        "received": 33,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1007,
+        "received": 33,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1008,
+        "received": 33,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1009,
+        "received": 33,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      }
+    ],
+    "missing": 0,
+    "dupes": 0,
+    "gaps": 0
+  },
+  "clockNote": "Latency = client receive time minus server commit timestamp. Exact when client and server share a host/clock.",
+  "serverReportedRealtime": null,
+  "pass": true
+}

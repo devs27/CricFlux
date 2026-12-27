@@ -1,0 +1,22 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+*.log
+coverage
+playwright-report
+test-results
+.DS_Store
+Thumbs.db
+# generated development VAPID key pair (contains a private key)
+apps/api/.data/
+apps/web/public/vapid.json
+# keep shared editor config, ignore personal files
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/extensions.json
+# transfer/backup archives
+*.tar.gz

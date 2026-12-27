@@ -1,0 +1,35 @@
+
+> cricflux@1.0.0 test:contract
+> node scripts/run.mjs -- node tests/contract/verify-endpoints.mjs
+
+PASS  GET /api/health -> {status:"ok"}
+PASS  POST /api/auth/signup -> {token,user}  — status 201
+PASS  signup ignores role escalation (user.role is fan)
+PASS  no password hash exposed
+PASS  duplicate signup rejected (409)
+PASS  POST /api/auth/login -> {token,user}
+PASS  login with wrong password -> 401
+PASS  GET /api/matches includes demo
+PASS  GET /balls?since=0 -> {balls:[...]}  — 11 balls (unpaginated)
+PASS  balls ascending and gap-free
+PASS  since is exclusive (strictly greater)
+PASS  ball items have seq + matchId
+PASS  WS /ws?matchId&since replays then streams {type:"ball",seq,matchId}  — 5 ball events, 2 replayed
+PASS  WS balls strictly greater than since and ascending
+PASS  GET predictions/upcoming gives an open over  — {"innings":1,"over":4}
+PASS  POST /predictions {innings,over,bucket} -> created  — status 201
+PASS  second prediction for same over rejected (409)
+PASS  invalid bucket rejected (400)
+PASS  prediction without token -> 401
+PASS  GET /leaderboard responds
+PASS  POST /chat {text} -> ok  — status 201
+PASS  abusive chat -> 422
+PASS  chat rate limit: 5 per 10 s then 429  — 201,201,201,201,201,429,429
+PASS  chat without token -> 401
+PASS  POST /ask returns exactly {answer}
+PASS  prompt injection refused (no secrets in answer)
+PASS  simulate anonymous -> 401
+PASS  simulate as fan -> 403
+PASS  simulate as admin -> 200  — status 200
+
+29/29 checks passed

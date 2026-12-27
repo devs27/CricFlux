@@ -1,0 +1,603 @@
+{
+  "startedAt": "2026-12-23T04:26:09.985Z",
+  "api": "http://localhost:4000",
+  "peer": null,
+  "clients": 50,
+  "durationSec": 75,
+  "connectedAll": 50,
+  "deliveredBalls": 3165,
+  "ballsGeneratedDuringRun": 67,
+  "latencyMs": {
+    "p50": 35,
+    "p95": 213,
+    "p99": 238,
+    "max": 245,
+    "mean": 73
+  },
+  "connectMs": {
+    "p50": 1,
+    "p95": 4,
+    "max": 24
+  },
+  "missingEvents": 0,
+  "duplicateEventsReceived": 0,
+  "gaps": 0,
+  "outOfOrder": 0,
+  "serverSeqContiguous": true,
+  "reconnect": {
+    "clients": 10,
+    "events": [
+      {
+        "client": 0,
+        "lastSeqBefore": 99,
+        "offlineMs": 20456,
+        "replayedBalls": 16,
+        "gapAfter": 0
+      },
+      {
+        "client": 1,
+        "lastSeqBefore": 99,
+        "offlineMs": 20456,
+        "replayedBalls": 16,
+        "gapAfter": 0
+      },
+      {
+        "client": 2,
+        "lastSeqBefore": 99,
+        "offlineMs": 20456,
+        "replayedBalls": 16,
+        "gapAfter": 0
+      },
+      {
+        "client": 3,
+        "lastSeqBefore": 99,
+        "offlineMs": 20456,
+        "replayedBalls": 16,
+        "gapAfter": 0
+      },
+      {
+        "client": 4,
+        "lastSeqBefore": 99,
+        "offlineMs": 20456,
+        "replayedBalls": 16,
+        "gapAfter": 0
+      },
+      {
+        "client": 5,
+        "lastSeqBefore": 99,
+        "offlineMs": 20457,
+        "replayedBalls": 16,
+        "gapAfter": 0
+      },
+      {
+        "client": 6,
+        "lastSeqBefore": 99,
+        "offlineMs": 20457,
+        "replayedBalls": 16,
+        "gapAfter": 0
+      },
+      {
+        "client": 7,
+        "lastSeqBefore": 99,
+        "offlineMs": 20457,
+        "replayedBalls": 16,
+        "gapAfter": 0
+      },
+      {
+        "client": 8,
+        "lastSeqBefore": 99,
+        "offlineMs": 20457,
+        "replayedBalls": 16,
+        "gapAfter": 0
+      },
+      {
+        "client": 9,
+        "lastSeqBefore": 99,
+        "offlineMs": 20457,
+        "replayedBalls": 16,
+        "gapAfter": 0
+      }
+    ],
+    "allCaughtUp": true,
+    "totalReplayedBalls": 160
+  },
+  "lateJoinReplay": {
+    "clients": 10,
+    "sinceSeq": 77,
+    "perClient": [
+      {
+        "id": 1000,
+        "received": 67,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1001,
+        "received": 67,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1002,
+        "received": 67,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1003,
+        "received": 67,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1004,
+        "received": 67,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1005,
+        "received": 67,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1006,
+        "received": 67,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1007,
+        "received": 67,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1008,
+        "received": 67,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      },
+      {
+        "id": 1009,
+        "received": 67,
+        "missing": 0,
+        "dupes": 0,
+        "gaps": 0,
+        "outOfOrder": 0
+      }
+    ],
+    "missing": 0,
+    "dupes": 0,
+    "gaps": 0
+  },
+  "clockNote": "Latency = client receive time minus server commit timestamp. Exact when client and server share a host/clock.",
+  "serverReportedRealtime": {
+    "simulator": {
+      "status": "running",
+      "paused": false,
+      "isLeaderHere": true,
+      "role": "all",
+      "intervalMs": 2500,
+      "lastTickAt": "2026-12-23T04:27:30.840Z",
+      "ticksThisProcess": 106,
+      "errors": 0,
+      "lastError": null,
+      "leaderLease": "single instance (no redis)"
+    },
+    "clients": {
+      "thisInstance": 60,
+      "cluster": 60,
+      "instances": {
+        "vm-2897": 60
+      }
+    },
+    "match": {
+      "id": "demo",
+      "ballSeq": 144,
+      "cycles": 1,
+      "scoreboard": {
+        "matchId": "demo",
+        "cycleId": "cmxzmnfpk001b7d8hykkmuahj",
+        "cycleNumber": 1,
+        "status": "LIVE",
+        "statusText": "India need 163 runs from 102 balls",
+        "result": null,
+        "toss": "Australia won the toss and chose to bat",
+        "innings": 2,
+        "battingTeam": {
+          "id": "cmxzmj1iz00007dw6rig7cdhf",
+          "code": "IND",
+          "name": "India",
+          "color": "#2f7bff"
+        },
+        "bowlingTeam": {
+          "id": "cmxzmj1jg000n7dw6k0wgmkfx",
+          "code": "AUS",
+          "name": "Australia",
+          "color": "#f5c518"
+        },
+        "runs": 30,
+        "wickets": 1,
+        "legalBalls": 18,
+        "overs": "3.0",
+        "runRate": 10,
+        "target": 193,
+        "requiredRunRate": 9.588235294117647,
+        "runsRequired": 163,
+        "ballsRemaining": 102,
+        "striker": {
+          "id": "cmxzmj1j400047dw6wjugj02l",
+          "name": "Rohan Iyer",
+          "runs": 10,
+          "balls": 8,
+          "fours": 2,
+          "sixes": 0,
+          "strikeRate": 125,
+          "isOut": false,
+          "dismissal": null,
+          "position": 2,
+          "onStrike": true
+        },
+        "nonStriker": {
+          "id": "cmxzmj1j600067dw69kh6ubcr",
+          "name": "Kabir Sandhu",
+          "runs": 20,
+          "balls": 9,
+          "fours": 0,
+          "sixes": 3,
+          "strikeRate": 222.22222222222223,
+          "isOut": false,
+          "dismissal": null,
+          "position": 3,
+          "onStrike": false
+        },
+        "bowler": null,
+        "partnership": {
+          "wicket": 2,
+          "batter1": "Rohan Iyer",
+          "batter2": "Kabir Sandhu",
+          "runs": 30,
+          "balls": 17,
+          "batter1Runs": 10,
+          "batter2Runs": 20,
+          "active": true
+        },
+        "currentOver": [],
+        "recent": [
+          {
+            "seq": 133,
+            "innings": 2,
+            "over": 2,
+            "delivery": 1,
+            "legal": true,
+            "label": "•",
+            "kind": "dot",
+            "batterRuns": 0,
+            "extras": 0,
+            "totalRuns": 0,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Rohan Iyer",
+            "bowler": "Nathan Fraser",
+            "dir": null
+          },
+          {
+            "seq": 134,
+            "innings": 2,
+            "over": 2,
+            "delivery": 2,
+            "legal": true,
+            "label": "•",
+            "kind": "dot",
+            "batterRuns": 0,
+            "extras": 0,
+            "totalRuns": 0,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Rohan Iyer",
+            "bowler": "Nathan Fraser",
+            "dir": null
+          },
+          {
+            "seq": 135,
+            "innings": 2,
+            "over": 2,
+            "delivery": 3,
+            "legal": true,
+            "label": "•",
+            "kind": "dot",
+            "batterRuns": 0,
+            "extras": 0,
+            "totalRuns": 0,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Rohan Iyer",
+            "bowler": "Nathan Fraser",
+            "dir": 146
+          },
+          {
+            "seq": 136,
+            "innings": 2,
+            "over": 2,
+            "delivery": 4,
+            "legal": true,
+            "label": "4",
+            "kind": "four",
+            "batterRuns": 4,
+            "extras": 0,
+            "totalRuns": 4,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Rohan Iyer",
+            "bowler": "Nathan Fraser",
+            "dir": 201
+          },
+          {
+            "seq": 137,
+            "innings": 2,
+            "over": 2,
+            "delivery": 5,
+            "legal": true,
+            "label": "1",
+            "kind": "single",
+            "batterRuns": 1,
+            "extras": 0,
+            "totalRuns": 1,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Rohan Iyer",
+            "bowler": "Nathan Fraser",
+            "dir": 126
+          },
+          {
+            "seq": 138,
+            "innings": 2,
+            "over": 2,
+            "delivery": 6,
+            "legal": true,
+            "label": "2",
+            "kind": "double",
+            "batterRuns": 2,
+            "extras": 0,
+            "totalRuns": 2,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Kabir Sandhu",
+            "bowler": "Nathan Fraser",
+            "dir": 102
+          },
+          {
+            "seq": 139,
+            "innings": 2,
+            "over": 3,
+            "delivery": 1,
+            "legal": true,
+            "label": "•",
+            "kind": "dot",
+            "batterRuns": 0,
+            "extras": 0,
+            "totalRuns": 0,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Rohan Iyer",
+            "bowler": "Callum Rourke",
+            "dir": 33
+          },
+          {
+            "seq": 140,
+            "innings": 2,
+            "over": 3,
+            "delivery": 2,
+            "legal": true,
+            "label": "4",
+            "kind": "four",
+            "batterRuns": 4,
+            "extras": 0,
+            "totalRuns": 4,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Rohan Iyer",
+            "bowler": "Callum Rourke",
+            "dir": 172
+          },
+          {
+            "seq": 141,
+            "innings": 2,
+            "over": 3,
+            "delivery": 3,
+            "legal": true,
+            "label": "1",
+            "kind": "single",
+            "batterRuns": 1,
+            "extras": 0,
+            "totalRuns": 1,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Rohan Iyer",
+            "bowler": "Callum Rourke",
+            "dir": 165
+          },
+          {
+            "seq": 142,
+            "innings": 2,
+            "over": 3,
+            "delivery": 4,
+            "legal": true,
+            "label": "6",
+            "kind": "six",
+            "batterRuns": 6,
+            "extras": 0,
+            "totalRuns": 6,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Kabir Sandhu",
+            "bowler": "Callum Rourke",
+            "dir": 180
+          },
+          {
+            "seq": 143,
+            "innings": 2,
+            "over": 3,
+            "delivery": 5,
+            "legal": true,
+            "label": "•",
+            "kind": "dot",
+            "batterRuns": 0,
+            "extras": 0,
+            "totalRuns": 0,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Kabir Sandhu",
+            "bowler": "Callum Rourke",
+            "dir": 199
+          },
+          {
+            "seq": 144,
+            "innings": 2,
+            "over": 3,
+            "delivery": 6,
+            "legal": true,
+            "label": "6",
+            "kind": "six",
+            "batterRuns": 6,
+            "extras": 0,
+            "totalRuns": 6,
+            "isWicket": false,
+            "wicketType": null,
+            "extraType": null,
+            "striker": "Kabir Sandhu",
+            "bowler": "Callum Rourke",
+            "dir": 4
+          }
+        ],
+        "firstInnings": {
+          "teamCode": "AUS",
+          "runs": 192,
+          "wickets": 3,
+          "overs": "20.0"
+        },
+        "upcomingOver": 4,
+        "freeHit": false,
+        "lastSeq": 144,
+        "teams": [
+          {
+            "id": "cmxzmj1iz00007dw6rig7cdhf",
+            "code": "IND",
+            "name": "India",
+            "color": "#2f7bff"
+          },
+          {
+            "id": "cmxzmj1jg000n7dw6k0wgmkfx",
+            "code": "AUS",
+            "name": "Australia",
+            "color": "#f5c518"
+          }
+        ]
+      }
+    },
+    "health": {
+      "status": "ok",
+      "instance": "vm-2897",
+      "uptimeSec": 266,
+      "node": "v22.24.0",
+      "hostLoad": 0.12,
+      "memoryMb": {
+        "rss": 145,
+        "heapUsed": 30
+      },
+      "db": {
+        "ok": true,
+        "latencyMs": 1
+      },
+      "redis": {
+        "ok": false,
+        "latencyMs": null,
+        "note": "REDIS_URL not set"
+      }
+    },
+    "ai": {
+      "provider": "gemini",
+      "model": "gemini-2.0-flash",
+      "configured": false,
+      "requests": 0,
+      "failures": 0,
+      "timeouts": 0,
+      "cacheHits": 0,
+      "promptChars": 0,
+      "completionChars": 0,
+      "lastError": null,
+      "lastSuccessAt": null,
+      "avgLatencyMs": 0,
+      "note": "No API key configured: deterministic fallbacks are active",
+      "commentaryQueue": 0,
+      "commentaryProcessed": 144,
+      "commentaryStored": 144
+    },
+    "moderation": {
+      "checked24h": 22,
+      "blocked24h": 4,
+      "byCategory": {
+        "profanity": 4,
+        "harassment": 4
+      },
+      "bySource": {
+        "LOCAL": 4
+      }
+    },
+    "realtime": {
+      "broadcastLatencyMs": {
+        "count": 500,
+        "p50": 54,
+        "p95": 238,
+        "max": 238
+      },
+      "connections": 211,
+      "messagesSent": 12365,
+      "ballsBroadcast": 144,
+      "replays": 111,
+      "replayedBalls": 1138,
+      "droppedSlow": 0,
+      "rejected": 0,
+      "outboxPending": 0,
+      "outboxPublished": 150
+    },
+    "totals": {
+      "users": 15,
+      "balls": 144,
+      "predictions": 3,
+      "chatMessages": 18
+    }
+  },
+  "pass": true
+}
